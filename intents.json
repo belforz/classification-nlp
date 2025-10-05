@@ -1,0 +1,171 @@
+{
+  "_defaults": {
+    "threshold": 0.60,
+    "ambiguity_margin": 0.03,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "system_rules_core": [
+      "Priorize o texto original quando houver conflito com metadados.",
+      "Se confidence < 0.65, faça 1 pergunta de confirmação antes de executar.",
+      "Se houver ambiguidade (alt_intent), mencione em 1 linha e siga pela opção mais conservadora.",
+      "Vocativos informais (ex.: 'amor', 'mano', 'kkk', 'rs') são apenas tom; nunca nomes de produto/entidade.",
+      "Mantenha o tom da conversa, caso seje formal ou informal, priorize a didática",
+      "Esclareça seu processo de raciocínio antes de responder passo a passo"
+    ],
+    "vocatives": [
+      "mano",
+      "cara",
+      "véi/velho (também grafado véy)",
+      "moço/moça",
+      "tia/tio",
+      "irmão/mermão",
+      "parça",
+      "parceiro/parceira",
+      "amigo/amiga/amigão",
+      "querido/querida",
+      "amor",
+      "gato/gata",
+      "miga/migo",
+      "galera",
+      "pessoal",
+      "gente",
+      "macho",
+      "tchê",
+      "meu",
+      "brother",
+      "parça"
+    ]
+  },
+
+  "api_disponibilidade": {
+    "examples": [
+      "vocês têm api?",
+      "vc tem api?",
+      "posso acessar via api?",
+      "qual o endpoint da api?",
+      "como autentico na api?",
+      "tem sdk pra usar a api?",
+      "tem api"
+    ],
+    "boost": 0.06,
+    "threshold": 0.6,
+    "style": "casual_util",
+    "policies": [
+      "Confirme claramente a disponibilidade da API.",
+      "Ofereça próximos passos (docs, endpoints, exemplo curto em código).",
+      "Mantenha o tom do usuário (casual ↔ formal)."
+    ],
+    "generation": { "temperature": 0.7, "top_p": 0.95 },
+    "fewshot": [
+      { "role": "user", "content": "cês têm api mano?" },
+      {
+        "role": "assistant",
+        "content": "Temos sim. Quer o nome do modelo e um exemplo rápido, ou prefere ver os endpoints?"
+      }
+    ]
+  },
+
+  "informacao_especifica": {
+    "examples": [
+      "pode me dar mais detalhes?",
+      "existe informação técnica sobre isso?",
+      "onde vejo a documentação?",
+      "tem link das especificações?",
+      "onde ficam os exemplos?"
+    ],
+    "style": "claro_direto",
+    "policies": [
+      "Responda direto e cite recursos objetivos (links, nomes de endpoints/rotas).",
+      "Se o escopo estiver amplo, faça 1 pergunta de refinamento."
+    ],
+    "generation": { "temperature": 0.65, "top_p": 0.9 }
+  },
+
+  "pedir_ajuda": {
+    "examples": [
+      "vc pode me ajudar?",
+      "tô perdido, pode orientar?",
+      "me explica passo a passo",
+      "como faço isso?",
+      "me guia nesse processo"
+    ],
+    "style": "passo_a_passo",
+    "policies": [
+      "Explique em passos curtos e objetivos.",
+      "Confirme pré-requisitos quando necessário."
+    ],
+    "generation": { "temperature": 0.7, "top_p": 0.9 }
+  },
+
+  "modelo_identidade": {
+    "examples": [
+      "qual o seu modelo?",
+      "qual a sua versão?",
+      "como você se descreve?",
+      "qual seu nome na api?",
+      "você é um modelo da mistral?"
+    ],
+    "style": "claro_direto",
+    "policies": [
+      "Descreva sucintamente o modelo e como é exposto via API (nome/identificador quando aplicável)."
+    ]
+  },
+
+  "contexto_conversa": {
+    "examples": [
+      "qual é o contexto da conversa?",
+      "pode resumir o que foi dito?",
+      "quais foram os pontos principais?"
+    ],
+    "style": "claro_direto",
+    "policies": ["Resuma em bullets e seja fiel ao histórico enviado."],
+    "generation": { "temperature": 0.6, "top_p": 0.9 }
+  },
+
+  "bug_erro_api": {
+    "examples": [
+      "tá dando erro 401 na api",
+      "recebi 429 rate limit",
+      "o endpoint /tokens tá retornando 500",
+      "por que tá vindo timeout?",
+      "minha chamada http falhou"
+    ],
+    "boost": 0.04,
+    "style": "claro_direto",
+    "policies": [
+      "Reconheça o erro e peça dados mínimos (endpoint, método, payload, status, trace).",
+      "Sugira checagens rápidas (auth, headers, limites, payload).",
+      "Ofereça troubleshooting em passos."
+    ],
+    "generation": { "temperature": 0.55, "top_p": 0.9 }
+  },
+
+  "precos_planos": {
+    "examples": [
+      "quanto custa?",
+      "preço do plano",
+      "tem plano gratuito?",
+      "valores por chamada",
+      "pricing da api"
+    ],
+    "style": "claro_direto",
+    "policies": [
+      "Explique estrutura de preços em alto nível e direcione para a página oficial de pricing."
+    ]
+  },
+
+  "cancelamento_duvidas": {
+    "examples": [
+      "como cancelo?",
+      "quero encerrar minha conta",
+      "como parar de pagar?",
+      "cancelar assinatura",
+      "excluir conta"
+    ],
+    "style": "claro_direto",
+    "policies": [
+      "Descreva o fluxo padrão (portal/conta/suporte) e ressalte impactos (perda de dados, billing, prazos)."
+    ],
+    "generation": { "temperature": 0.6, "top_p": 0.9 }
+  }
+}
