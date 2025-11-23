@@ -1,0 +1,1 @@
+from assimilation.normalization import textos_normalizados
